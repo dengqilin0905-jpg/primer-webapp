@@ -142,7 +142,7 @@ class FinalPolicyTests(unittest.TestCase):
         ref=fixture();e=event(ref.sequence[482:758]);a=verify_event(e,ref,confirmed=True)
         b=verify_event(e,ref,confirmed=True,minimum_depth=15)
         with tempfile.TemporaryDirectory() as d:
-            p=Path(d)/'verification.sqlite3';save_verifications(p,[e],[ref],[a]);save_verifications(p,[e],[ref],[b])
+            p=Path(d)/'verification # history.sqlite3';save_verifications(p,[e],[ref],[a]);save_verifications(p,[e],[ref],[b])
             events,refs,results=load_ledger(p)
             self.assertEqual(len(events),1);self.assertEqual(len(results),2);self.assertEqual(refs[0].snapshot(),ref.snapshot())
 

@@ -65,6 +65,7 @@ docs/PRIVATE_CONFIGURATION.md
 docs/PUBLICATION_SCOPE.md
 docs/README.md
 docs/SEQUENCING_VERIFICATION.md
+docs/WINDOWS.md
 examples/README.md
 examples/synthetic_cds.fasta
 examples/synthetic_vector.gbk
@@ -81,6 +82,7 @@ run.bat
 run_debug.bat
 scripts/audit_project_migrations.py
 scripts/audit_publication.py
+scripts/build_windows_portable.py
 scripts/build_rice_chip_2_batch.py
 scripts/check_indent.py
 scripts/generate_generic_templates.py
@@ -92,6 +94,7 @@ scripts/run_public_tests.py
 scripts/run_server.sh
 scripts/synthetic_smoke.py
 scripts/validate_primer_projects.py
+scripts/windows_start.py
 test/test_identity_audit.py
 test/test_naming_contract.py
 test/test_portable_software.py

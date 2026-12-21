@@ -1,4 +1,5 @@
 """Separate user-scoped verification ledger. Never opens the production primer database."""
+from contextlib import closing
 from dataclasses import asdict
 import json,sqlite3,hashlib
 from pathlib import Path
@@ -7,7 +8,7 @@ from verification_import import Event,merge_events
 def load_events(path):
     p=Path(path)
     if not p.exists():return []
-    with sqlite3.connect('file:'+str(p.resolve())+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True)) as c:
         return [Event(**json.loads(row[0])) for row in c.execute('select payload from sequencing_events order by rowid')]
 
 def save_verifications(path,events,references,results):
@@ -15,7 +16,7 @@ def save_verifications(path,events,references,results):
     if p.is_symlink() or p.name in ('app.db','primer.db'):raise ValueError('Production database path forbidden')
     existing=load_events(p) if p.exists() else []
     merged=merge_events(existing,events)
-    with sqlite3.connect(p) as c:
+    with closing(sqlite3.connect(p)) as c, c:
         c.execute('create table if not exists sequencing_events(event_id text primary key, payload text not null)')
         c.execute('create table if not exists frozen_references(construct text, sha256 text, payload text, primary key(construct,sha256))')
         c.execute('create table if not exists verifications(event_id text, reference_sha256 text, payload text, primary key(event_id,reference_sha256))')
@@ -38,7 +39,7 @@ def load_ledger(path):
     p=Path(path)
     if not p.exists():return [],[],[]
     events=load_events(p);references=[];results=[]
-    with sqlite3.connect('file:'+str(p.resolve())+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True)) as c:
         tables={x[0] for x in c.execute("select name from sqlite_master where type='table'")}
         if 'reference_snapshots' in tables:
             for snapshot_hash,payload in c.execute('select snapshot_sha256,payload from reference_snapshots'):

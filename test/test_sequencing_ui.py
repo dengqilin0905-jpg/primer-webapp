@@ -40,9 +40,9 @@ class SequencingAdaptersTests(unittest.TestCase):
     def test_page_connections_preserve_contract_zip(self):
         from pathlib import Path
         app=Path(__file__).resolve().parents[1]/'app'
-        self.assertIn('sequencing_download(all_result_rows',(app/'design_ui.py').read_text())
-        self.assertIn('sequencing_download(primer_rows',(app/'history_ui.py').read_text())
-        s=(app/'project_ui.py').read_text();self.assertIn('Download canonical project ZIP',s);self.assertIn('Download sequencing Excel',s)
-        self.assertIn('Sequencing Verification',(app/'app.py').read_text())
+        self.assertIn('sequencing_download(all_result_rows',(app/'design_ui.py').read_text(encoding='utf-8'))
+        self.assertIn('sequencing_download(primer_rows',(app/'history_ui.py').read_text(encoding='utf-8'))
+        s=(app/'project_ui.py').read_text(encoding='utf-8');self.assertIn('Download canonical project ZIP',s);self.assertIn('Download sequencing Excel',s)
+        self.assertIn('Sequencing Verification',(app/'app.py').read_text(encoding='utf-8'))
 
 if __name__=='__main__':unittest.main()

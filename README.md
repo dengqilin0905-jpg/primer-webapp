@@ -4,6 +4,8 @@ Installable Streamlit software for cloning-primer design, annotated GenBank expo
 
 ## Install and run
 
+On Windows x64, download the offline Windows ZIP from [GitHub Releases](https://github.com/dengqilin0905-jpg/primer-webapp/releases), extract it, and double-click `run.bat`. See the [Chinese Windows guide](docs/WINDOWS.md).
+
 Python 3.11 is the tested runtime. From a source checkout:
 
 ```bash

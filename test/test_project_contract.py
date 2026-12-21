@@ -49,9 +49,9 @@ def valid_manifest(project_id="contract_test"):
 class ProjectContractTests(unittest.TestCase):
     def test_canonical_paths_are_stable(self):
         paths = canonical_project_paths("/tmp/example")
-        self.assertEqual(str(paths["primer_master"]), "/tmp/example/results/primers/primer_master.tsv")
-        self.assertEqual(str(paths["order"]), "/tmp/example/results/order/primer_order.xlsx")
-        self.assertEqual(str(paths["sequencing"]), "/tmp/example/results/sequencing/sequencing_order.xlsx")
+        self.assertEqual(paths["primer_master"], Path("/tmp/example/results/primers/primer_master.tsv"))
+        self.assertEqual(paths["order"], Path("/tmp/example/results/order/primer_order.xlsx"))
+        self.assertEqual(paths["sequencing"], Path("/tmp/example/results/sequencing/sequencing_order.xlsx"))
 
     def test_species_and_backbone_registry(self):
         self.assertEqual(canonical_species_abbreviation("Rice"), "Os")
